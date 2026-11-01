@@ -23,7 +23,7 @@ and texture images (only each texture's average colour).
 | `npcs.json` | How every NPC looks: models, recolours, retextures, scale, size, stand, walk and run animations, lighting |
 | `items.json` | How every item with a worn model looks on a player: male and female models and offsets, recolours, retextures, and `wearPos1` to `wearPos3`, the appearance slots it fills and hides |
 | `terrain/<region id>.bin` | One per exported region: ground and placed objects |
-| `objects.json` | The definitions of every object placed in the exported regions, as RuneLite's `ObjectDefinition` serialises |
+| `objects.json` | The definitions of every object placed in the exported regions, and of the objects the game server spawns there (the Inferno's pillars), as RuneLite's `ObjectDefinition` serialises |
 | `manifest.json` | Decoder, cache path, index revisions, counts, the regions and any that couldn't be decoded |
 
 ## Binary layout

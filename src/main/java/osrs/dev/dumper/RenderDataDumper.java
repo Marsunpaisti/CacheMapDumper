@@ -70,6 +70,9 @@ import java.util.stream.Stream;
 public final class RenderDataDumper {
     // The Fortis Colosseum, the Fight Caves and the Inferno: where titan-plugin's game_sim scenarios start.
     private static final int[] DEFAULT_REGIONS = {7216, 9551, 9043};
+    // Objects the game server spawns, which no region's map places: the Inferno's pillars, one per damage stage
+    // (the OSRS Wiki's object ids).
+    private static final int[] SPAWNED_OBJECTS = {30284, 30285, 30286, 30287};
     static final int FORMAT_VERSION = 1;
     // The client blends each tile's underlay colour with those around it, summing a sliding window that runs from
     // 4 tiles before the tile to 5 after it on each axis.
@@ -171,6 +174,7 @@ public final class RenderDataDumper {
                         staging.resolve("terrain"), unavailable);
                 manifest.put("regions", regions);
                 manifest.put("unavailableRegions", unavailable);
+                for (int id : SPAWNED_OBJECTS) objectIds.add(id);
                 ObjectManager objects = new ObjectManager(store);
                 objects.load();
                 Map<String, Object> objectJson = new LinkedHashMap<>();
