@@ -79,6 +79,14 @@ tasks {
         maxHeapSize = "2g"
     }
 
+    register<JavaExec>("dumpRenderData") {
+        group = "application"
+        description = "Export models, animation frames, definitions and region terrain for a 3D viewer"
+        classpath = sourceSets.main.get().runtimeClasspath
+        mainClass.set("osrs.dev.dumper.RenderDataDumper")
+        maxHeapSize = "4g"
+    }
+
     register<JavaExec>("dumpFullCollision") {
         group = "application"
         description = "Export static 32-bit collision flags from an existing game cache"

@@ -196,6 +196,25 @@ the first selectable kit of each body part, standing (animation 808).
 `manifest.json` records the camera, the image count, the player's kits and any
 failures.
 
+## Render data
+
+What a 3D viewer needs to draw game scenes: every model, every classic
+animation frame, the sequence, spot animation, kit and texture definitions,
+and the ground and objects of chosen regions:
+
+```powershell
+.\gradlew.bat dumpRenderData
+.\gradlew.bat dumpRenderData --args="--output build/render-example --regions 9551,12850"
+```
+
+Defaults: cache in `~/VitaX/cachedumper/cache/`, keys in
+`~/VitaX/cachedumper/keys/keys.json`, output in `build/render/`, which must
+not exist yet, and the regions of titan-plugin's game_sim scenarios: 7216
+(the Fortis Colosseum), 9551 (the Fight Caves) and 9043 (the Inferno). The
+export is about 380 MB, almost all of it models and frames. Skeletal ("maya")
+animations aren't exported. The format is in
+[docs/render-data-format.md](docs/render-data-format.md).
+
 ## Viewer
 
 **UI Elements**<br />
