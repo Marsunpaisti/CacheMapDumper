@@ -23,7 +23,7 @@ dependencies {
     implementation("org.projectlombok:lombok:1.18.24")
     annotationProcessor("org.projectlombok:lombok:1.18.24")
     // Cache exports must use a reproducible decoder; also recorded by ItemDefinitionDumper.
-    implementation(group = "net.runelite", name = "cache", version = "1.13.1")
+    implementation(group = "net.runelite", name = "cache", version = "1.13.6")
     implementation("com.google.code.gson:gson:2.8.9")
     implementation("com.formdev:flatlaf:2.4")
     implementation("com.google.guava:guava:32.0.0-android")

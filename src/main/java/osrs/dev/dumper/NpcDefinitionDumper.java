@@ -80,7 +80,7 @@ public final class NpcDefinitionDumper {
             manifest.put("schemaVersion", 1);
             manifest.put("generatedAt", Instant.now().toString());
             // Keep this coordinate in sync with the pinned dependency in build.gradle.kts.
-            manifest.put("cacheDecoder", "net.runelite:cache:1.13.1");
+            manifest.put("cacheDecoder", "net.runelite:cache:1.13.6");
             manifest.put("cachePath", cache.toAbsolutePath().toString());
             manifest.put("clientCyclesPerTick", CLIENT_CYCLES_PER_TICK);
 

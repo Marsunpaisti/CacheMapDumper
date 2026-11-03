@@ -149,7 +149,7 @@ public final class RenderDataDumper {
             manifest.put("schemaVersion", FORMAT_VERSION);
             manifest.put("generatedAt", Instant.now().toString());
             // Keep this coordinate in sync with the pinned dependency in build.gradle.kts.
-            manifest.put("cacheDecoder", "net.runelite:cache:1.13.1");
+            manifest.put("cacheDecoder", "net.runelite:cache:1.13.6");
             manifest.put("cachePath", cache.toAbsolutePath().toString());
             try (Store store = new Store(cache.toFile())) {
                 store.load();

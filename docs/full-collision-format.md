@@ -103,7 +103,7 @@ zero-filled records or interpreting absent data as walkable.
 The bit layout and placement rules were checked against the client collision
 operations in [CollisionMap.java](https://github.com/open-osrs/runelite/blob/master/runescape-client/src/main/java/CollisionMap.java)
 and [addObjects](https://github.com/open-osrs/runelite/blob/master/runescape-client/src/main/java/class268.java),
-and the RuneLite 1.13.1 cache decoder's terrain/location definitions. These
+and the RuneLite 1.13.6 cache decoder's terrain/location definitions. These
 references establish the underlying static geometry; the navigation object
 rules above override clipping eligibility. They do not prove parity with a
 particular current native client build.

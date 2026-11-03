@@ -22,7 +22,7 @@ The result is Titan-format big-endian `region_<id>.regc` files plus `manifest.js
 ready for a standalone reader in C++, Java, or another language. Each region has
 a payload CRC32; the manifest records input hashes, available regions, decode
 failures, and per-file SHA-256 checksums. The cache decoder
-is pinned to RuneLite 1.13.1. Java 11 and the bundled Gradle wrapper are sufficient.
+is pinned to RuneLite 1.13.6. Java 11 and the bundled Gradle wrapper are sufficient.
 
 After `gradlew.bat build`, the same exporter is available in the shaded JAR:
 
@@ -73,7 +73,7 @@ Each export contains:
 
 - **`item-definitions.json`**: `schemaVersion: 1`, with `raw` and `linked`
   objects keyed by decimal item ID, ordered numerically. Both retain every field
-  decoded by RuneLite 1.13.1, including nulls, actions, equipment positions,
+  decoded by RuneLite 1.13.6, including nulls, actions, equipment positions,
   models, recolours, item relationships, and arbitrary params. `raw` means
   decoded before `ItemManager.link()`, not the original binary. `linked` applies
   note, bought-variant, and placeholder transformations; use it for stackability.
@@ -109,7 +109,7 @@ output directory must not exist yet. Each export contains:
 
 - **`npc-definitions.json`**: `schemaVersion: 1`, with an `npcs` object keyed by
   decimal NPC ID, ordered numerically, holding every field decoded by RuneLite
-  1.13.1 unchanged. `stats` is `[attack, defence, strength, hitpoints, ranged,
+  1.13.6 unchanged. `stats` is `[attack, defence, strength, hitpoints, ranged,
   magic]`; `params` holds the server params the cache ships (attack and defence
   bonuses and similar, keyed by param ID).
 - **`sequences.json`**: `schemaVersion: 1`, with a `sequences` object keyed by
