@@ -210,6 +210,10 @@ public enum Exclusion
     WIZARDS_GUILD_DOOR_1732(1732),
     WIZARDS_GUILD_DOOR_1733(1733),
 
+    // Locked until the lock puzzle at the end of Fallen From Grace is solved; the walker opens them through link nodes.
+    WYRMSCRAIG_CATHEDRAL_DOOR_62368(62368),
+    WYRMSCRAIG_CATHEDRAL_DOOR_62369(62369),
+
     YANILLE_GRAPPLE_WALL_17047(17047),
     YANILLE_GRAPPLE_WALL_17048(17058),
 
