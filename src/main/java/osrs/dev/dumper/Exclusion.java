@@ -44,6 +44,8 @@ public enum Exclusion
     DRAYNOR_MANOR_BASEMENT_DOOR_44603(44603, CollisionFlags.TILE_DEFAULT),
     DRAYNOR_MANOR_LARGE_DOOR_134(134),
     DRAYNOR_MANOR_LARGE_DOOR_135(135),
+    // Opens from inside only; the walker leaves the manor through its link node instead.
+    DRAYNOR_MANOR_BACK_DOOR_136(136),
 
     DRUIDS_ROBES_4035(4035),
     DRUIDS_ROBES_4036(4036),
@@ -198,6 +200,9 @@ public enum Exclusion
     VARROCK_MUSEUM_TO_DIGSITE_GATE_24530(24560),
     VARROCK_MUSEUM_TO_DIGSITE_GATE_24531(24561),
     VARROCK_MUSEUM_GATE_24536(24536),
+    // Members-only and need The Dig Site; the walker opens them through link nodes.
+    VARROCK_MUSEUM_DOOR_24565(24565),
+    VARROCK_MUSEUM_DOOR_24567(24567),
 
     VIYELDI_CAVES_CREVICE_2918(2918),
 
