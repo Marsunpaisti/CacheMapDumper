@@ -30,7 +30,6 @@ import osrs.dev.mapping.tiletypemap.TileTypeMapFactory;
 import osrs.dev.mapping.tiletypemap.TileTypeMapWriter;
 import osrs.dev.postprocessor.BoatNavigationMapProcessor;
 import osrs.dev.postprocessor.TileTypeMapPostProcessor;
-import osrs.dev.util.ConfigManager;
 import osrs.dev.util.OptionsParser;
 import osrs.dev.util.ProgressBar;
 
@@ -232,7 +231,7 @@ public class Dumper {
                 postProcessor.process(postProcessBar::update);
 
                 String formatSuffix = format == CollisionMapFactory.Format.ROARING ? "roaring" : "sparse";
-                String postProcessedPath = optionsParser.getOutputDir() + "postprocessed_tile_types_" + formatSuffix + ".dat.gz";
+                String postProcessedPath = optionsParser.getOutputDirBasePath() + "postprocessed_tile_types_" + formatSuffix + ".dat.gz";
                 postProcessor.save(postProcessedPath);
                 log.info("Wrote post-processed tile type map to {}", postProcessedPath);
             } catch (Exception e) {
@@ -243,7 +242,7 @@ public class Dumper {
             try {
                 log.info("Generating 5x5 boat navigation map...");
                 String formatSuffix = format == CollisionMapFactory.Format.ROARING ? "roaring" : "sparse";
-                String postProcessedTileTypePath = optionsParser.getOutputDir() + "postprocessed_tile_types_" + formatSuffix + ".dat.gz";
+                String postProcessedTileTypePath = optionsParser.getOutputDirBasePath() + "postprocessed_tile_types_" + formatSuffix + ".dat.gz";
                 TileTypeMap loadedTileTypeMap = TileTypeMapFactory.load(postProcessedTileTypePath);
                 BoatNavigationMapProcessor boatProcessor = new BoatNavigationMapProcessor(loadedCollisionMap, loadedTileTypeMap, format);
 
@@ -253,7 +252,7 @@ public class Dumper {
                 log.info("Generating 4x4 boat navigation map...");
                 ProgressBar boatProgressBar4x4 = new ProgressBar(totalStrips, 50);
                 boatProcessor.process(4, Runtime.getRuntime().availableProcessors(), boatProgressBar4x4::update);
-                String boatNavPath4x4 = new ConfigManager().outputDir() + "boat_nav_4x4_" + formatSuffix + ".dat.gz";
+                String boatNavPath4x4 = optionsParser.getOutputDirBasePath() + "boat_nav_4x4_" + formatSuffix + ".dat.gz";
                 boatProcessor.save(boatNavPath4x4);
                 log.info("Wrote 4x4 boat navigation map to {}", boatNavPath4x4);
 
@@ -262,7 +261,7 @@ public class Dumper {
                 BoatNavigationMapProcessor boatProcessor5x5 = new BoatNavigationMapProcessor(loadedCollisionMap, loadedTileTypeMap, format);
                 ProgressBar boatProgressBar5x5 = new ProgressBar(totalStrips, 50);
                 boatProcessor5x5.process(5, Runtime.getRuntime().availableProcessors(), boatProgressBar5x5::update);
-                String boatNavPath5x5 = new ConfigManager().outputDir() + "boat_nav_5x5_" + formatSuffix + ".dat.gz";
+                String boatNavPath5x5 = optionsParser.getOutputDirBasePath() + "boat_nav_5x5_" + formatSuffix + ".dat.gz";
                 boatProcessor5x5.save(boatNavPath5x5);
                 log.info("Wrote 5x5 boat navigation map to {}", boatNavPath5x5);
             } catch (Exception e) {
