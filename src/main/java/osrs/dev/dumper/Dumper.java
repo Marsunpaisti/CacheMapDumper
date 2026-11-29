@@ -199,7 +199,7 @@ public class Dumper {
             Collection<Region> regions = dumper.regionLoader.getRegions();
 
             processRegions(regions, dumper::processRegionCollision);
-            BlockedTileSide.applyAll(dumper.collisionMapWriter);
+            BlockedTiles.applyAll(dumper.collisionMapWriter);
 
             log.info("Masked tiles read from Paisti map: {}", dumper.maskedTilesReadFromPaistiMap);
             dumper.collisionMapWriter.save(OUTPUT_MAP.getPath());
