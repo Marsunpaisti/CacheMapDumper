@@ -199,6 +199,7 @@ public class Dumper {
             Collection<Region> regions = dumper.regionLoader.getRegions();
 
             processRegions(regions, dumper::processRegionCollision);
+            blockVarlamoreThievingHouseEntrances(dumper.collisionMapWriter);
 
             log.info("Masked tiles read from Paisti map: {}", dumper.maskedTilesReadFromPaistiMap);
             dumper.collisionMapWriter.save(OUTPUT_MAP.getPath());
@@ -341,6 +342,17 @@ public class Dumper {
         } finally {
             executor.shutdown();
         }
+    }
+
+    /**
+     * The cache stores the Varlamore thieving houses' entrance doors open, but in game they are
+     * often closed, so the walker must never plan a route through them.
+     * Runs after all regions, so no region's walls can reopen these sides.
+     */
+    private static void blockVarlamoreThievingHouseEntrances(CollisionMapWriter writer) {
+        writer.northBlocking(1636, 3103, 0, true); // Victor's house
+        writer.northBlocking(1668, 3094, 0, true); // Lavinia's house
+        writer.eastBlocking(1630, 3121, 0, true); // Caius's house
     }
 
     private void processCollisionOfRegionCoordinate(Region region, int localX, int localY, int plane, int regionX, int regionY) {

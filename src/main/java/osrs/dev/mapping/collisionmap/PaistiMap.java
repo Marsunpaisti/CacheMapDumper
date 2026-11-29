@@ -96,7 +96,6 @@ public class PaistiMap implements ICollisionMap {
             new KeepArea(2375, 9188, 2423, 9264, 1), // Kruk Caves fall area 3
             new KeepArea(2334, 9223, 2374, 9277, 1), // Kruk Caves fall area 4a
             new KeepArea(2375, 9265, 2425, 9279, 1), // Kruk Caves fall area 4b
-            new KeepArea(1629, 3123, 1669, 3093, 0), // Varlamore thieving area
             new KeepArea(1790, 4790, 1835, 4865, 0), // Cabin fever quest boats plane 0
             new KeepArea(1790, 4790, 1835, 4865, 1), // Cabin fever quest boats plane 1
             new KeepArea(1790, 4790, 1835, 4865, 2) // Cabin fever quest boats plane 2
