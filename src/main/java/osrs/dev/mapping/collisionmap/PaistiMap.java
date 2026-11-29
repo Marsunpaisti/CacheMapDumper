@@ -89,9 +89,6 @@ public class PaistiMap implements ICollisionMap {
             new KeepArea(1626, 3522, 1710, 3600, 0), // Forthos Ruin
             new KeepArea(2505, 3460, 2516, 3465, 0), // Baxtorian falls tile
             new KeepArea(2470, 9108, 2700, 9330, 1), // Kruk Caves upper floor
-            new KeepArea(2378, 9153, 2454, 9187, 1), // Kruk Caves fall area 2
-            new KeepArea(2375, 9188, 2423, 9264, 1), // Kruk Caves fall area 3
-            new KeepArea(2334, 9223, 2374, 9277, 1), // Kruk Caves fall area 4a
             new KeepArea(1790, 4790, 1835, 4865, 0), // Cabin fever quest boats plane 0
             new KeepArea(1790, 4790, 1835, 4865, 1), // Cabin fever quest boats plane 1
             new KeepArea(1790, 4790, 1835, 4865, 2) // Cabin fever quest boats plane 2
