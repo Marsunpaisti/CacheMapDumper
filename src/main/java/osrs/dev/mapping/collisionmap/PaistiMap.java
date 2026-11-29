@@ -87,8 +87,6 @@ public class PaistiMap implements ICollisionMap {
     private static final List<KeepArea> keepAreas = List.of(
             new KeepArea(2808, 2802, 2765, 2723, 0), // Ape Atoll east
             new KeepArea(1626, 3522, 1710, 3600, 0), // Forthos Ruin
-            new KeepArea(2446, 9733, 2526, 9703, 0), // UG Pass bridge area
-            new KeepArea(2464, 9670, 2487, 9710, 0), // UG Pass spike puzzle area
             new KeepArea(2505, 3460, 2516, 3465, 0), // Baxtorian falls tile
             new KeepArea(2470, 9108, 2700, 9330, 1), // Kruk Caves upper floor
             new KeepArea(2378, 9153, 2454, 9187, 1), // Kruk Caves fall area 2
