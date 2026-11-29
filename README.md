@@ -35,7 +35,8 @@ the existing `Exclusion.java` and door rules: explicit blockers stay blocked,
 explicit passable objects (including rockfalls) are skipped, and ordinary
 passable doors are skipped. It retains full directional walls, object footprints,
 floor flags, and projectile flags for retained objects. Terrain uses cache
-blocking bits; legacy floor heuristics and Paisti-area overrides do not apply.
+blocking bits; legacy floor heuristics, Paisti-area overrides and
+`BlockedTileSide.java` entries do not apply.
 See [the format and collision rules](docs/full-collision-format.md) for native
 reader details, region coverage, and limitations.
 
