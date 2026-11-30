@@ -95,6 +95,29 @@ class FullCollisionMapTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"NORTH, 2, 0, 1, 32", "EAST, 8, 1, 0, 128", "SOUTH, 32, 0, -1, 2", "WEST, 128, -1, 0, 8"})
+    void blockedSidesWallOffBothTilesOfTheStepWithoutBlockingProjectiles(BlockedTiles.Side side, int origin,
+                                                                       int dx, int dy, int neighbour) {
+        FullCollisionMap map = FullCollisionMap.generate(List.of(region(0)), id -> object(id));
+        map.blockMovement(30, 30, 0, side);
+
+        assertEquals(origin, map.flag(30, 30, 0).orElseThrow());
+        assertEquals(neighbour, map.flag(30 + dx, 30 + dy, 0).orElseThrow());
+    }
+
+    @Test
+    void wholeBlockedTilesAreWalledOnEverySide() {
+        FullCollisionMap map = FullCollisionMap.generate(List.of(region(0)), id -> object(id));
+        map.blockMovement(30, 30, 0, BlockedTiles.Side.ALL);
+
+        assertEquals(0x02 | 0x08 | 0x20 | 0x80, map.flag(30, 30, 0).orElseThrow());
+        assertEquals(0x20, map.flag(30, 31, 0).orElseThrow());
+        assertEquals(0x80, map.flag(31, 30, 0).orElseThrow());
+        assertEquals(0x02, map.flag(30, 29, 0).orElseThrow());
+        assertEquals(0x08, map.flag(29, 30, 0).orElseThrow());
+    }
+
+    @ParameterizedTest
     @ValueSource(ints = {9, 10, 11, 12, 17, 21})
     void gameObjectsUseObjectClippingRatherThanFullOrWallBits(int shape) {
         Region region = region(0);

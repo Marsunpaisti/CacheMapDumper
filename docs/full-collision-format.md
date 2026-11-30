@@ -96,6 +96,9 @@ zero-filled records or interpreting absent data as walkable.
   lowers the collision plane by one for floors and locations at that origin.
   A resulting plane below zero is discarded, not clamped to plane zero.
 - No floor-texture or missing-underlay heuristics apply.
+- After the cache is processed, each `BlockedTiles.java` side adds a wall bit
+  to both tiles of that step, without projectile bits. A whole blocked tile
+  gets walls on all four sides, so it can be neither entered nor left.
 - Location definitions are the base definitions placed in the cache. No
   account varbits, server-spawned changes, NPCs, players, or instance rotations
   are supplied. A static dump cannot establish live-client collision parity.
@@ -116,9 +119,11 @@ the sorted available region IDs, terrain regions that failed to decode fully,
 the maps-index revision/CRC, and sizes/SHA-256 hashes of the disk-cache files
 and OpenRS2 `keys.json`. The maps-index revision is not an OSRS game revision.
 Keep the original OpenRS2 cache ID/revision alongside the dataset when known.
-`collision_policy: "cachemapdumper-navigation-objects-v1"` distinguishes these
-datasets from earlier `static-cache-base-definitions-v1` exports without
-navigation object rules. Pin the dumper revision to identify the exclusion list.
+`collision_policy: "cachemapdumper-navigation-objects-v2"` marks datasets that
+include the `BlockedTiles.java` walls. `cachemapdumper-navigation-objects-v1`
+datasets lack them, and earlier `static-cache-base-definitions-v1` exports also
+lack the navigation object rules. Pin the dumper revision to identify the
+exclusion and blocked-tile lists.
 
 Both terrain and locations must decode before a region is included. For named
 archives without a supplied key, the exporter attempts an all-zero key to

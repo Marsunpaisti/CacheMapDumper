@@ -76,7 +76,7 @@ public final class FullCollisionDumper {
         Map<String, Object> manifest = new LinkedHashMap<>();
         manifest.put("format", "REGC");
         manifest.put("version", FullCollisionMap.FORMAT_VERSION);
-        manifest.put("collision_policy", "cachemapdumper-navigation-objects-v1");
+        manifest.put("collision_policy", "cachemapdumper-navigation-objects-v2");
         manifest.put("cache_files", cacheFingerprints(cache));
         manifest.put("keys_sha256", sha256(keys));
         manifest.put("java_version", System.getProperty("java.version"));
@@ -129,6 +129,7 @@ public final class FullCollisionDumper {
             System.out.printf("Decoded %d complete regions; %d terrain regions unavailable%n", ready.size(), unavailable.size());
             map = FullCollisionMap.generate(ready, objects::getObject);
         }
+        BlockedTiles.applyAll(map);
 
         Files.createDirectories(output.toAbsolutePath().getParent());
         Files.createDirectory(output);

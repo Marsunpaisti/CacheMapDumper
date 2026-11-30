@@ -3,7 +3,8 @@ package osrs.dev.dumper;
 import osrs.dev.mapping.collisionmap.CollisionMapWriter;
 
 /**
- * Tiles, or single sides of tiles, that are always blocked in the collision map, whatever the cache says.
+ * Tiles, or single sides of tiles, that are always blocked in the navigation map and the full collision export,
+ * whatever the cache says.
  * For places where the cache does not match what the walker should assume, such as doors the cache
  * stores open but the game usually has closed, or gaps that an NPC always stands in.
  * The collision writer can only add blocking, so an entry here cannot open anything the cache blocks.
@@ -75,19 +76,29 @@ public enum BlockedTiles
 
     public static void applyAll(CollisionMapWriter writer)
     {
+        forEachTile((x, y, plane, side) -> apply(writer, x, y, plane, side));
+    }
+
+    public static void applyAll(FullCollisionMap map)
+    {
+        forEachTile(map::blockMovement);
+    }
+
+    private static void forEachTile(TileSideAction action)
+    {
         for (BlockedTiles blocked : values())
         {
             for (int x = blocked.minX; x <= blocked.maxX; x++)
             {
                 for (int y = blocked.minY; y <= blocked.maxY; y++)
                 {
-                    blocked.apply(writer, x, y);
+                    action.apply(x, y, blocked.plane, blocked.side);
                 }
             }
         }
     }
 
-    private void apply(CollisionMapWriter writer, int x, int y)
+    private static void apply(CollisionMapWriter writer, int x, int y, int plane, Side side)
     {
         switch (side)
         {
@@ -107,5 +118,11 @@ public enum BlockedTiles
                 writer.fullBlocking(x, y, plane, true);
                 break;
         }
+    }
+
+    @FunctionalInterface
+    private interface TileSideAction
+    {
+        void apply(int x, int y, int plane, Side side);
     }
 }

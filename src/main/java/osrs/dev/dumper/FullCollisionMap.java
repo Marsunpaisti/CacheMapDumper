@@ -79,6 +79,25 @@ public final class FullCollisionMap {
         return flags == null ? OptionalInt.empty() : OptionalInt.of(flags[index(x, y, plane)]);
     }
 
+    /**
+     * Adds walls that stop walking but not projectiles, on both tiles of each blocked step.
+     * A whole blocked tile gets all four, so it can be neither entered nor left.
+     */
+    void blockMovement(int x, int y, int plane, BlockedTiles.Side side) {
+        switch (side) {
+            case WEST: addWall(x, y, plane, 0, WALL_BITS, WALL_DX, WALL_DY, false); break;
+            case NORTH: addWall(x, y, plane, 1, WALL_BITS, WALL_DX, WALL_DY, false); break;
+            case EAST: addWall(x, y, plane, 2, WALL_BITS, WALL_DX, WALL_DY, false); break;
+            case SOUTH: addWall(x, y, plane, 3, WALL_BITS, WALL_DX, WALL_DY, false); break;
+            case ALL:
+                for (int rotation = 0; rotation < 4; rotation++) {
+                    addWall(x, y, plane, rotation, WALL_BITS, WALL_DX, WALL_DY, false);
+                }
+                break;
+            default: throw new AssertionError(side);
+        }
+    }
+
     /** Writes one Titan REGC record, as documented in docs/full-collision-format.md. */
     public void writeRegion(int regionId, OutputStream output) throws IOException {
         int[] flags = regions.get(regionId);
