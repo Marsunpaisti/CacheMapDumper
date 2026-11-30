@@ -108,6 +108,8 @@ public enum Exclusion
 
     KRUKS_DUNGEON_WALL_28681(28681),
     KRUKS_DUNGEON_WALL_28798(28798),
+    // Needs a Bronze key and opens from the east only; the walker passes it through its link node instead.
+    KRUKS_DUNGEON_BRONZE_DOOR_28794(28794),
 
     LUMBRIDGE_RECIPE_FOR_DISASTER_DOOR_12348(12348),
     LUMBRIDGE_RECIPE_FOR_DISASTER_DOOR_12349(12349),
