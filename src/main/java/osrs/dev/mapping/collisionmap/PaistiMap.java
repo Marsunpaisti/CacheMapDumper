@@ -84,9 +84,7 @@ public class PaistiMap implements ICollisionMap {
     }
 
 
-    private static final List<KeepArea> keepAreas = List.of(
-            new KeepArea(2470, 9108, 2700, 9330, 1) // Kruk Caves upper floor
-    );
+    private static final List<KeepArea> keepAreas = List.of();
 
     /**
      * Check if the given coordinates fall within any of the defined Paisti 'keep areas'.
