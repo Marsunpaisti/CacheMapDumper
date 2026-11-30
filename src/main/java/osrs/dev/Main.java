@@ -6,7 +6,6 @@ import lombok.extern.slf4j.Slf4j;
 import osrs.dev.mapping.collisionmap.ICollisionMap;
 import osrs.dev.mapping.collisionmap.CollisionMapFactory;
 import osrs.dev.dumper.Dumper;
-import osrs.dev.mapping.collisionmap.PaistiMap;
 import osrs.dev.mapping.tiletypemap.TileTypeMap;
 import osrs.dev.mapping.tiletypemap.TileTypeMapFactory;
 import osrs.dev.ui.UIFrame;

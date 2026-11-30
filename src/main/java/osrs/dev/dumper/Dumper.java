@@ -23,7 +23,6 @@ import osrs.dev.mapping.ConfigurableCoordIndexer;
 import osrs.dev.mapping.collisionmap.CollisionMapFactory;
 import osrs.dev.mapping.collisionmap.CollisionMapWriter;
 import osrs.dev.mapping.collisionmap.ICollisionMap;
-import osrs.dev.mapping.collisionmap.PaistiMap;
 import osrs.dev.mapping.tiletypemap.TileType;
 import osrs.dev.mapping.tiletypemap.TileTypeMap;
 import osrs.dev.mapping.tiletypemap.TileTypeMapFactory;
@@ -64,7 +63,6 @@ public class Dumper {
     private final UnderlayManager underlayManager;
     private final CollisionMapWriter collisionMapWriter;
     private final TileTypeMapWriter tileTypeMapWriter;
-    private final PaistiMap paistiMap;
 
     // Coordinate bounds tracking
     private int minX = Integer.MAX_VALUE;
@@ -73,7 +71,6 @@ public class Dumper {
     private int maxY = Integer.MIN_VALUE;
     private int minZ = Integer.MAX_VALUE;
     private int maxZ = Integer.MIN_VALUE;
-    private long maskedTilesReadFromPaistiMap = 0;
 
     private static OptionsParser optionsParser;
     private static CollisionMapFactory.Format format = CollisionMapFactory.Format.ROARING;
@@ -97,16 +94,6 @@ public class Dumper {
                 ? TileTypeMapFactory.Format.SPARSE_BITSET
                 : TileTypeMapFactory.Format.ROARING;
         this.tileTypeMapWriter = TileTypeMapFactory.createWriter(tileTypeFormat);
-
-        PaistiMap paistiMapResult = null;
-        try {
-            paistiMapResult = PaistiMap.loadFromResource();
-            log.info("Paisti map loaded successfully.");
-        } catch (Exception e) {
-            log.error("Failed to load Paisti map.", e);
-        }
-
-        this.paistiMap = paistiMapResult;
 
         objectManager.load();
         overlayManager.load();
@@ -201,7 +188,6 @@ public class Dumper {
             processRegions(regions, dumper::processRegionCollision);
             BlockedTiles.applyAll(dumper.collisionMapWriter);
 
-            log.info("Masked tiles read from Paisti map: {}", dumper.maskedTilesReadFromPaistiMap);
             dumper.collisionMapWriter.save(OUTPUT_MAP.getPath());
             log.info("Wrote collision map to {}", OUTPUT_MAP.getPath());
             ICollisionMap loadedCollisionMap;
@@ -350,12 +336,6 @@ public class Dumper {
 
         if (hasNeverTraversableFloorSprite(region, localX, localY, effectivePlane)) {
             collisionMapWriter.fullBlocking(regionX, regionY, plane, true);
-            return;
-        }
-
-        // Keep some areas from Paisti's original map
-        if (paistiMap != null && paistiMap.overrideTileCollisionIfApplicable(collisionMapWriter, regionX, regionY, plane)) {
-            maskedTilesReadFromPaistiMap++;
             return;
         }
 

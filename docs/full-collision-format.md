@@ -95,7 +95,7 @@ zero-filled records or interpreting absent data as walkable.
 - Terrain setting bit 1 adds floor blocking. Bridge bit 2 on terrain plane 1
   lowers the collision plane by one for floors and locations at that origin.
   A resulting plane below zero is discarded, not clamped to plane zero.
-- No floor-texture, missing-underlay, or Paisti-map heuristics apply.
+- No floor-texture or missing-underlay heuristics apply.
 - Location definitions are the base definitions placed in the cache. No
   account varbits, server-spawned changes, NPCs, players, or instance rotations
   are supplied. A static dump cannot establish live-client collision parity.
