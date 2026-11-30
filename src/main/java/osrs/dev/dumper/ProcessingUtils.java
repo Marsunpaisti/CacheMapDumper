@@ -54,15 +54,12 @@ public final class ProcessingUtils {
     }
 
     /**
-     * Check if floor type causes blocking.
-     * Blocking floor types:
-     *   1 = water, rooftop wall
-     *   3 = bridge wall
-     *   5 = house wall/roof
-     *   7 = house wall
+     * Check if a tile's settings block walking on its floor.
+     * The game blocks the floor whenever bit 1 is set. The other bits, such as bridge (2), under roof (4)
+     * and visible below (8), describe how the tile is drawn and never unblock it.
      */
     public static boolean isBlockingFloorType(int floorType) {
-        return floorType == 1 || floorType == 3 || floorType == 5 || floorType == 7;
+        return (floorType & 1) != 0;
     }
 
     /**
